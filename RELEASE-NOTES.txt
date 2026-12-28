@@ -1,0 +1,43 @@
+Entity resolution v3: release notes
+
+Newest release first. Each release ships the engine, settings file, mapping template, launchers, optional volume test,
+and guide together; use files from one release only. The engine warns (SETTINGS_VERSION_MISMATCH) when your settings
+file comes from another release. To upgrade, follow the guide, section 12.
+
+
+Release 3.3.0
+-------------
+Packaging and ease of use; matching results are unchanged.
+- New launcher entity-resolution-v3-run-sample.sql runs the built-in example with the right setting already on and ends
+  with "Sample check: PASS" (or error 51090). entity-resolution-v3-run-all.sql is now for your own data only.
+- Launchers use forward slashes in their paths, so they work on Windows, macOS, and Linux.
+- New optional extras/ folder: a volume test on synthetic data that reports run time, tempdb use, recall, and precision
+  (errors 51091 and 51092 belong to it).
+- The shipped settings file now uses DiagnosticLevel 1 (summaries) instead of 3. Results are identical; levels 2 and 3
+  record extra audit detail and take longer on large inputs. Set it back to 3 when investigating a result. Self-test
+  (REGRESSION) runs always use DiagnosticLevel 3, because their tests check the full audit record.
+- Every SQL file starts with a terms-of-use block. The guide also ships as HTML and PDF, and the package includes
+  SHA256SUMS.txt and a start-here README.txt. The guide opens with a Quick start section.
+Upgrade: copy the DiagnosticLevel value you want into your settings file and set its #ER_Settings_Info release to 3.3.0.
+
+Release 3.2.0
+-------------
+- Quarantine stops (errors 51051, 51022, 51023) now state the rate, the limit, the setting involved, and what to change.
+  On a small input they say to set ApplyPopulationPercentageLimits to 0.
+- Index key-length warnings no longer appear in the log. The remaining "Null value is eliminated by an aggregate"
+  messages are expected; the engine says so once at startup.
+Upgrade: set your settings file's #ER_Settings_Info release to 3.2.0.
+
+Release 3.1.0
+-------------
+- Safe on case-sensitive servers: text settings and policy values are normalized on load. New error 51084 stops a run
+  started from a database whose collation differs from tempdb's; run the engine connected to tempdb.
+- The self-test also checks six fingerprints of the expected groupings.
+- The settings file carries its release number (#ER_Settings_Info). The engine warns when that release differs from the
+  engine's, when a setting is missing, or when a default value-policy row is missing.
+Upgrade: add the #ER_Settings_Info table and row from the new settings file to yours.
+
+Release 3.0.0
+-------------
+First release: input contract (five #ER_* tables), engine, settings file, mapping template with a synthetic example,
+and the launcher.
